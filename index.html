@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#fff1d0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="To-Do List App: tasks saved in the browser, ideas and sync with DummyJSON Todos API">
+  <title>To-Do List App</title>
+  <!-- Иконка вкладки: встроенная SVG (зелёный квадрат с галочкой) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20x='8'%20y='8'%20width='52'%20height='52'%20rx='6'%20fill='%23111'/%3E%3Crect%20x='4'%20y='4'%20width='52'%20height='52'%20rx='6'%20fill='%23c6f432'%20stroke='%23111'%20stroke-width='4'/%3E%3Cpath%20d='M17%2031l9%209%2018-20'%20stroke='%23111'%20stroke-width='7'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./normalize.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="card">
+    <!-- Шапка: название, дата и статус API -->
+    <header class="card-header">
+      <div>
+        <p class="eyebrow" id="today">Today</p>
+        <h1>To-Do List</h1>
+      </div>
+      <span class="api-status" id="apiStatus" role="status">Connecting…</span>
+    </header>
+
+    <!-- Прогресс: сколько задач выполнено -->
+    <section class="progress" aria-label="Progress">
+      <div class="progress-text">
+        <span id="progressLabel">0 of 0 done</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </section>
+
+    <!-- Форма добавления задачи -->
+    <form class="add-form" id="addForm">
+      <input id="taskInput" type="text" placeholder="What needs to be done?" aria-label="New task" autocomplete="off" maxlength="120">
+      <button type="button" class="btn-icon" id="priorityBtn" title="Mark as important" aria-pressed="false">★</button>
+      <button type="submit" class="btn-primary" id="addBtn">Add</button>
+    </form>
+
+    <!-- Кнопки работы с API -->
+    <div class="api-actions">
+      <button type="button" class="btn" id="ideaBtn" title="Random task idea from the API">🎲 Idea</button>
+      <button type="button" class="btn" id="importBtn" title="Import 5 tasks from the API">⬇ Import 5</button>
+      <button type="button" class="btn" id="copyBtn" title="Copy the list to clipboard">📋 Copy list</button>
+    </div>
+
+    <!-- Сообщения: загрузка и ошибки -->
+    <p class="message" id="message" aria-live="polite"></p>
+
+    <!-- Фильтры: все / активные / выполненные -->
+    <div class="filters" role="group" aria-label="Filter">
+      <button type="button" class="filter is-active" data-filter="all">All <span id="countAll">0</span></button>
+      <button type="button" class="filter" data-filter="active">Active <span id="countActive">0</span></button>
+      <button type="button" class="filter" data-filter="done">Done <span id="countDone">0</span></button>
+    </div>
+
+    <!-- Список задач (хранится в localStorage) -->
+    <ul class="task-list" id="taskList" aria-live="polite"></ul>
+    <p class="empty" id="emptyState">No tasks yet. Add one or press “Import 5”.</p>
+
+    <footer class="card-footer">
+      <button type="button" class="link-btn" id="clearDoneBtn">Clear completed</button>
+      <span>Data: <a href="https://dummyjson.com/docs/todos" target="_blank" rel="noopener">DummyJSON Todos</a> · Synced <span id="updatedAt">—</span></span>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
